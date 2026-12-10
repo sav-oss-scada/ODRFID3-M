@@ -1,0 +1,26 @@
+[package]
+name = "rfid-common"
+version = "0.1.0"
+edition = "2024"
+description = "Общее для пульта и пускача Monitor: пропуска, доступ, журнал, связь с сервисом считывателя, окно событий"
+publish = false
+
+[dependencies]
+anyhow = "1"
+# Местное время в журнале и в окне событий.
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "sync", "time", "net"] }
+# Клиент WebSocket к сервису считывателя.
+tokio-tungstenite = "0.29"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[target.'cfg(windows)'.dependencies]
+# Заголовок окна событий.
+windows-sys = { version = "0.61", features = ["Win32_System_Console"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }

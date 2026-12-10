@@ -1,0 +1,19 @@
+[package]
+name = "rfid-service"
+version = "0.1.0"
+edition = "2024"
+description = "Сервис считывателя ODRFID3-M: опрос раз в секунду, состояние клиенту по WebSocket"
+publish = false
+
+[dependencies]
+anyhow = "1"
+# Окно событий — общее с пускачем Monitor.
+rfid-common = { path = "../common" }
+axum = { version = "0.8", features = ["ws"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Без libudev: порт ищем сами через /sys, системные заголовки не нужны.
+serialport = { version = "4", default-features = false }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "signal", "net"] }
+toml = "0.9"
+tracing = "0.1"
