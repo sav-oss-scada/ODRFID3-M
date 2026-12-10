@@ -1,0 +1,2 @@
+# Скрипты Windows хранятся с CRLF: cmd.exe плохо читает .bat с LF.
+*.bat text eol=crlf

@@ -1,0 +1,30 @@
+[package]
+name = "rfid-valve-panel"
+version = "0.1.0"
+edition = "2024"
+description = "Учебный пульт клапанов с доступом по RFID-пропуску (ODRFID3-M)"
+publish = false
+
+# Три программы: пульт (этот пакет), сервис считывателя (service/) и пускач
+# Monitor (monitor/). Общий код — в common/.
+[workspace]
+members = ["common", "service", "monitor"]
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+rfid-common = { path = "common" }
+# Дата в имени выгрузки журнала.
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "signal", "net"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+toml = "0.9"
+tower-http = { version = "0.6", features = ["fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+# Без отладочных символов: .exe меньше в несколько раз.
+strip = true
